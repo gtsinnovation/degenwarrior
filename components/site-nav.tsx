@@ -8,6 +8,7 @@ import { WarriorMark } from "@/components/warrior-mark";
 const LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "/community", label: "Community" },
   { href: "#join", label: "Join The Ranks" },
   { href: "#roadmap", label: "Road Map" },
   { href: "#updates", label: "Updates" },
@@ -33,15 +34,25 @@ export function SiteNav() {
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] transition-colors hover:text-[var(--neon)]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) =>
+            link.href.startsWith("#") ? (
+              <a
+                key={link.href}
+                href={link.href}
+                className="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] transition-colors hover:text-[var(--neon)]"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-display text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)] transition-colors hover:text-[var(--neon)]"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <a
@@ -64,16 +75,27 @@ export function SiteNav() {
 
       {open && (
         <nav className="flex flex-col gap-1 border-t border-[var(--border-soft)] bg-black/95 px-6 py-4 md:hidden">
-          {LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="py-2 font-display text-sm uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--neon)]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {LINKS.map((link) =>
+            link.href.startsWith("#") ? (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="py-2 font-display text-sm uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--neon)]"
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="py-2 font-display text-sm uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--neon)]"
+              >
+                {link.label}
+              </Link>
+            )
+          )}
           <a
             href="#join"
             onClick={() => setOpen(false)}
