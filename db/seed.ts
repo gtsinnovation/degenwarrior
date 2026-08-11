@@ -9,7 +9,7 @@ const ROADMAP_PHASES = [
     position: 1,
     title: "Launch & Foundation",
     bullets: [
-      "Brand + Degen Sentinel tool live",
+      "Brand + Degen Warrior Candle Rider",
       "Community channels opened (X, Discord, Telegram)",
       "Fair-launch waitlist opens — 24h notice + airdrop eligibility for holders",
     ],
